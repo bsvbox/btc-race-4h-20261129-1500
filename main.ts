@@ -34,8 +34,8 @@ const LOOKBACK = 20; // dip measured against the max close of bars [i-20, i].
 const TP_BPS = 20n;
 const SL_BPS = 10n;
 const MAX_HOLD = 30;
-const DIP_A_BPS = 12n;
-const DIP_B_BPS = 15n;
+const DIP_A_BPS = 15n;
+const DIP_B_BPS = 20n;
 
 // EMA fixed-point scale (EMA values are stored scaled by this).
 const EMA_SCALE = 1_000_000n;
