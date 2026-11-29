@@ -32,8 +32,8 @@ const MAX_SLIP_BPS = 300; // safely non-binding on this data (fills move ~2-16 b
 // Sleeve parameters, in basis points / bars.
 const LOOKBACK = 20; // dip measured against the max close of bars [i-20, i].
 const TP_BPS = 20n;
-const SL_BPS = 8n;
-const MAX_HOLD = 30;
+const SL_BPS = 10n;
+const MAX_HOLD = 40;
 const DIP_A_BPS = 13n;
 const DIP_B_BPS = 15n;
 
