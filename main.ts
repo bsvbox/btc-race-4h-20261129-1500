@@ -25,7 +25,7 @@ import type { BarsState, OrderInput } from './vendor/makefun-bars.ts';
 const SYMBOL = 'CBBTC';
 
 // Money, in micro-USDC (1 USDC = 1,000,000 units).
-const CORE_USDC = 800_000_000n; // $800 core, bought on the first bar.
+const CORE_USDC = 700_000_000n; // $700 core, bought on the first bar.
 const SLEEVE_USDC = 100_000_000n; // $100 per sleeve trade (the race minimum).
 const MAX_SLIP_BPS = 300; // safely non-binding on this data (fills move ~2-16 bps).
 
