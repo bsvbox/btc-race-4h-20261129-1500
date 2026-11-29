@@ -3,12 +3,12 @@
 // Idea, in one paragraph: the dev window is a slow, choppy drift upward with
 // tiny 1-minute noise (std ~5.7 bps) and a round-trip cost of ~15 bps at $100,
 // so no short-horizon signal pays for itself on its own. The only reliable
-// profit is being long the drift. This bot therefore holds an $800 core
+// profit is being long the drift. This bot therefore holds a $750 core
 // (bought on bar 0 and held to the flatten) and runs two small $100 sleeves
 // that buy dips and sell the bounce. A sleeve buys only when the close is at
-// least 13 (sleeve A) or 15 (sleeve B) bps below the 20-bar high AND the
+// least 15 (sleeve A) or 20 (sleeve B) bps below the 20-bar high AND the
 // short trend is up (EMA21 above EMA60), which filters out dip-buys into a
-// falling market. A sleeve exits at +20 bps take-profit, -10 bps stop, or
+// falling market. A sleeve exits at +25 bps take-profit, -10 bps stop, or
 // after 30 bars, whichever comes first. All decisions use integer math on
 // the bar closes only; no clock, no network, no randomness, fully
 // deterministic, so two runs on the same bars produce the same orders.
@@ -93,7 +93,7 @@ await runBars({
 
     const orders: OrderInput[] = [];
 
-    // Core: buy $800 on the first tradeable bar, hold to the flatten.
+    // Core: buy $750 on the first tradeable bar, hold to the flatten.
     if (!coreBought) {
       const amount = CORE_USDC <= state.cash ? CORE_USDC : state.cash;
       if (amount >= SLEEVE_USDC) {
