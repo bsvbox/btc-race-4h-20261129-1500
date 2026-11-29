@@ -25,17 +25,17 @@ import type { BarsState, OrderInput } from './vendor/makefun-bars.ts';
 const SYMBOL = 'CBBTC';
 
 // Money, in micro-USDC (1 USDC = 1,000,000 units).
-const CORE_USDC = 720_000_000n; // $750 core, bought on the first bar.
+const CORE_USDC = 750_000_000n; // $750 core, bought on the first bar.
 const SLEEVE_USDC = 100_000_000n; // $100 per sleeve trade (the race minimum).
 const MAX_SLIP_BPS = 300; // safely non-binding on this data (fills move ~2-16 bps).
 
 // Sleeve parameters, in basis points / bars.
 const LOOKBACK = 20; // dip measured against the max close of bars [i-20, i].
-const TP_BPS = 20n;
+const TP_BPS = 25n;
 const SL_BPS = 10n;
 const MAX_HOLD = 30;
 const DIP_A_BPS = 15n;
-const DIP_B_BPS = 20n;
+const DIP_B_BPS = 18n;
 
 // EMA fixed-point scale (EMA values are stored scaled by this).
 const EMA_SCALE = 1_000_000n;
