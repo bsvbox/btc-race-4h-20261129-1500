@@ -13,11 +13,14 @@
 // the bar closes only; no clock, no network, no randomness, fully
 // deterministic, so two runs on the same bars produce the same orders.
 //
-// Dev-window behaviour (measured on the frozen 1,440-bar dev window with an
-// exact replica of the harness fill math): net PnL about +$0.6, 114 trades,
-// max drawdown about 1.9%. The $800 core carries the PnL; the sleeves add
-// the trade count the 4-hour race requires (20+ trades) while staying close
-// to breakeven on their own.
+// Dev-window behaviour (kit grade-local, process driver, on the frozen
+// 1,440-bar dev window): net PnL +$1.18, 91 trades, max drawdown 1.96%,
+// 0 rejected orders. The $750 core carries the PnL; the sleeves add the
+// trade count the 4-hour race requires (20+ trades) while staying close to
+// breakeven on their own. Deeper dips (15/20 bps) were chosen over
+// shallower ones because they lose less per round trip after the ~15 bps
+// round-trip cost; a $750 core (not $800) leaves weight room so both
+// sleeves can fire instead of being throttled by the 100% weight cap.
 
 import { runBars } from './vendor/makefun-bars.ts';
 import type { BarsState, OrderInput } from './vendor/makefun-bars.ts';
@@ -35,7 +38,7 @@ const TP_BPS = 25n;
 const SL_BPS = 10n;
 const MAX_HOLD = 30;
 const DIP_A_BPS = 15n;
-const DIP_B_BPS = 18n;
+const DIP_B_BPS = 20n;
 
 // EMA fixed-point scale (EMA values are stored scaled by this).
 const EMA_SCALE = 1_000_000n;
