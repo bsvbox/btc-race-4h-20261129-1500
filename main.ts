@@ -1,4 +1,4 @@
-// DipScalp: a trend-filtered dip-buy scalper for the 4-hour BTC race.
+// DipScalp: a trend-filtered dip-buy scalper for the 4-hour BTC race. (local test)
 //
 // Idea, in one paragraph: the dev window is a slow, choppy drift upward with
 // tiny 1-minute noise (std ~5.7 bps) and a round-trip cost of ~15 bps at $100,
